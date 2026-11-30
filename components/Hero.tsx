@@ -58,7 +58,7 @@ export function Hero() {
               </li>
             ))}
           </ul>
-          <a href="#intro" className="hidden shrink-0 items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-white/70 transition hover:text-white md:flex">
+          <a href="#intro" className="flex shrink-0 items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-white/70 transition hover:text-white sm:gap-2 sm:text-[12px] sm:tracking-[0.2em]">
             {h.scroll}
             <ArrowDown size={15} className="scroll-cue" />
           </a>
