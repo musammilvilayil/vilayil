@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { BackgroundVideo } from './BackgroundVideo';
 import { useLanguage } from './LanguageProvider';
 import { Reveal, useParallax } from './motion';
+import { videos } from '@/lib/videos';
 
 const strip = [
   { src: '/images/garden/palm-lined-garden-path.jpg', alt: 'Narrow garden path lined with palms, ferns and red-leaved plants' },
@@ -21,8 +22,9 @@ export function Story() {
       <div className="relative isolate flex min-h-[88svh] items-end overflow-hidden md:min-h-[92vh] md:items-center">
         <div ref={parallax} className="absolute inset-0 -z-10 will-change-transform">
           <BackgroundVideo
-            src="/videos/monsoon-rain-garden.mp4"
-            poster="/videos/monsoon-rain-garden-poster.jpg"
+            sources={videos.monsoon.sources}
+            mobileSources={videos.monsoon.mobileSources}
+            poster={videos.monsoon.poster}
             label={s.videoLabel}
           />
         </div>

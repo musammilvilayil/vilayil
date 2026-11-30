@@ -27,7 +27,7 @@ const en = {
     secondary: 'Talk to Us',
     strip: ['Indoor & outdoor plants', 'Garden setup', 'Landscaping', 'Terrace gardens', 'Garden care'],
     scroll: 'Scroll',
-    videoLabel: 'Slow video of lush tropical palms and leaves',
+    videoLabel: 'Slow walk along a garden path between banana plants',
   },
   intro: {
     eyebrow: 'Welcome to Vilayil Gardens',
@@ -81,7 +81,7 @@ const en = {
     eyebrow: 'Kerala gardens',
     title: 'Make Room for More Green.',
     text: 'Sun, rain and rich soil — Kerala is a good place to grow almost anything. The trick is choosing plants that suit your space and caring for them through the monsoon and the dry months.',
-    videoLabel: 'Rain falling on tropical plants in a garden',
+    videoLabel: 'Monsoon rain falling on plants in front of a Kerala house',
     strip: ['Shaded garden paths', 'Bold tropical flowers', 'Water and greenery'],
   },
   process: {
@@ -213,7 +213,7 @@ const ml: Dictionary = {
     secondary: 'സംസാരിക്കാം',
     strip: ['ഇൻഡോർ, ഔട്ട്‌ഡോർ ചെടികൾ', 'ഗാർഡൻ സെറ്റപ്പ്', 'ലാൻഡ്‌സ്‌കേപ്പിംഗ്', 'ടെറസ് ഗാർഡൻ', 'ഗാർഡൻ പരിപാലനം'],
     scroll: 'താഴേക്ക്',
-    videoLabel: 'പനയോലകളും ഇലകളും നിറഞ്ഞ ട്രോപ്പിക്കൽ ഗാർഡന്റെ വീഡിയോ',
+    videoLabel: 'വാഴകൾക്കിടയിലൂടെയുള്ള ഗാർഡൻ നടപ്പാതയുടെ വീഡിയോ',
   },
   intro: {
     eyebrow: 'Vilayil Gardens-ലേക്ക് സ്വാഗതം',
@@ -267,7 +267,7 @@ const ml: Dictionary = {
     eyebrow: 'കേരളത്തിലെ ഗാർഡനുകൾ',
     title: 'കൂടുതൽ പച്ചപ്പിന് ഇടമൊരുക്കാം.',
     text: 'വെയിലും മഴയും നല്ല മണ്ണും — കേരളത്തിൽ മിക്കവാറും എന്തും വളരും. സ്ഥലത്തിന് ചേരുന്ന ചെടികൾ തിരഞ്ഞെടുക്കുന്നതിലും മഴക്കാലത്തും വേനലിലും ശരിയായി പരിപാലിക്കുന്നതിലുമാണ് കാര്യം.',
-    videoLabel: 'ഗാർഡനിലെ ചെടികളിൽ മഴ പെയ്യുന്ന വീഡിയോ',
+    videoLabel: 'കേരളത്തിലെ ഒരു വീടിന് മുന്നിലെ ചെടികളിൽ മഴ പെയ്യുന്ന വീഡിയോ',
     strip: ['തണലുള്ള നടപ്പാതകൾ', 'നിറമുള്ള ട്രോപ്പിക്കൽ പൂക്കൾ', 'വെള്ളവും പച്ചപ്പും'],
   },
   process: {
