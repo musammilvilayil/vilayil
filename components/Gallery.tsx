@@ -72,7 +72,7 @@ export function Gallery() {
 
         <div className="masonry mt-10">
           {galleryImages.map((img, i) => (
-            <Reveal key={img.src} variant="image" delay={(i % 3) * 90} className="masonry-item">
+            <Reveal as="figure" key={img.src} variant="image" delay={(i % 3) * 90} className="masonry-item">
               <button
                 type="button"
                 onClick={(e) => open(i, e.currentTarget)}
@@ -95,6 +95,10 @@ export function Gallery() {
                   <Expand size={15} />
                 </span>
               </button>
+              <figcaption className="flex items-baseline justify-between gap-3 border-b border-forest/10 px-1 py-3">
+                <span className="min-w-0 font-serif text-[15px] leading-snug text-forest md:text-[17px]">{img.title[lang]}</span>
+                <span className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.14em] text-leaf/75">{String(i + 1).padStart(2, '0')}</span>
+              </figcaption>
             </Reveal>
           ))}
         </div>
