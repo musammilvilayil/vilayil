@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { ArrowUpRight, Leaf, Menu, X, Sprout, Trees, Scissors, Flower2, Sun, MapPin, MessageCircle, Search, ShoppingBag, Phone, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, Leaf, Menu, X, Sprout, Trees, Scissors, Flower2, Sun, MapPin, MessageCircle } from 'lucide-react';
 
 const photos = [
   { src:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1000&q=85', alt:'Garden lawn and stepping stone path', title:'Lawn & Pathway Design', type:'Garden setup' },
@@ -20,8 +20,8 @@ const copy = {
     servicesLabel:'What we do', servicesTitle:'Help with every part of your garden.',
     servicesSub:'From choosing plants to setting up and looking after your garden, tell us what you need.',
     services:[['Plant Sales','Indoor, outdoor and garden plants for different spaces.'],['Garden Setup','Plan and set up a garden that suits your space.'],['Landscaping','Lawn, pathways, planting areas and outdoor layouts.'],['Garden Maintenance','Regular care to keep your garden neat and healthy.'],['Terrace Gardening','Make better use of your terrace with plants and planters.'],['Garden Consultation','Get practical guidance before starting your garden.']],
-    galleryLabel:'Garden ideas', galleryTitle:'A look at garden spaces.',
-    gallerySub:'A few examples of the styles and garden work we can help you plan.',
+    galleryLabel:'Garden inspiration', galleryTitle:'Ideas for your garden.',
+    gallerySub:'These sample photos show a few styles you could consider for your own garden.',
     processLabel:'How it works', processTitle:'Getting started is simple.',
     steps:[['01','Tell us what you need','Share your idea, location and a few photos of your space.'],['02','Get a plan and quote','We discuss the work and share an estimate.'],['03','We get to work','Once confirmed, we arrange the plants and materials and get started.']],
     aboutLabel:'About Vilayil Gardens', aboutTitle:'Local plants and gardening help in Mynagappally.',
@@ -40,8 +40,8 @@ const copy = {
     servicesLabel:'ഞങ്ങളുടെ സേവനങ്ങൾ', servicesTitle:'നിങ്ങളുടെ ഗാർഡനു വേണ്ട സഹായം.',
     servicesSub:'ചെടികൾ തിരഞ്ഞെടുക്കുന്നത് മുതൽ ഗാർഡൻ ഒരുക്കുന്നതും പരിപാലിക്കുന്നതും വരെ.',
     services:[['ചെടികളുടെ വിൽപ്പന','വീടിനും പുറത്തും ഗാർഡനിലും വളർത്താവുന്ന ചെടികൾ.'],['ഗാർഡൻ സെറ്റപ്പ്','നിങ്ങളുടെ സ്ഥലത്തിന് അനുയോജ്യമായ ഗാർഡൻ ഒരുക്കാം.'],['ലാൻഡ്‌സ്‌കേപ്പിംഗ്','ലോൺ, നടപ്പാത, ചെടികൾക്കുള്ള ഇടങ്ങൾ എന്നിവ.'],['ഗാർഡൻ പരിപാലനം','ഗാർഡൻ വൃത്തിയായും ആരോഗ്യത്തോടെയും സൂക്ഷിക്കാൻ.'],['ടെറസ് ഗാർഡനിംഗ്','ടെറസിൽ ചെടികളും പോട്ടുകളും ക്രമീകരിക്കാം.'],['ഗാർഡൻ കൺസൾട്ടേഷൻ','ഗാർഡൻ തുടങ്ങുന്നതിന് ആവശ്യമായ നിർദേശങ്ങൾ.']],
-    galleryLabel:'ഗാർഡൻ ചിത്രങ്ങൾ', galleryTitle:'ഗാർഡൻ ഡിസൈനുകൾ കാണാം.',
-    gallerySub:'നിങ്ങളുടെ സ്ഥലത്തിന് അനുയോജ്യമായ ഗാർഡൻ ഒരുക്കുന്നതിനെക്കുറിച്ച് സംസാരിക്കാം.',
+    galleryLabel:'ഗാർഡൻ ആശയങ്ങൾ', galleryTitle:'നിങ്ങളുടെ ഗാർഡനുള്ള ചില ആശയങ്ങൾ.',
+    gallerySub:'നിങ്ങളുടെ ഗാർഡനായി പരിഗണിക്കാവുന്ന ചില മാതൃകാ ചിത്രങ്ങളാണിവ.',
     processLabel:'എങ്ങനെ തുടങ്ങാം', processTitle:'മൂന്ന് ലളിതമായ ഘട്ടങ്ങൾ.',
     steps:[['01','ആവശ്യം അറിയിക്കുക','നിങ്ങളുടെ ആശയവും സ്ഥലവും കുറച്ച് ചിത്രങ്ങളും അയക്കുക.'],['02','പ്ലാനും എസ്റ്റിമേറ്റും','ജോലിയെക്കുറിച്ച് സംസാരിച്ച് ചെലവ് അറിയിക്കാം.'],['03','ജോലി തുടങ്ങാം','സ്ഥിരീകരിച്ച ശേഷം ചെടികളും മറ്റ് സാധനങ്ങളും ഒരുക്കി ജോലി തുടങ്ങാം.']],
     aboutLabel:'Vilayil Gardens', aboutTitle:'മൈനാഗപ്പള്ളിയിലെ ചെടികളും ഗാർഡൻ സേവനങ്ങളും.',
@@ -93,7 +93,7 @@ export default function Home() {
           <button className="md:hidden" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen?<X/>:<Menu/>}</button>
         </div>
       </div>
-      {menuOpen && <nav className="container flex flex-col gap-4 pb-5 md:hidden">{t.nav.map((n,i)=><a key={n} href={['#home','#about','#services','#gallery','#contact'][i]} onClick={()=>setMenuOpen(false)}>{n}</a>)}</nav>}
+      {menuOpen && <nav className="container flex flex-col gap-4 pb-5 md:hidden">{t.nav.map((n,i)=><a key={n} href={['#home','#about','#services','#plants','#gallery','#contact'][i]} onClick={()=>setMenuOpen(false)}>{n}</a>)}</nav>}
     </header>
 
     <section id="home" className="relative overflow-hidden bg-[#183c2b] text-white">
@@ -135,6 +135,6 @@ export default function Home() {
     </div></section>
 
     <a href="https://wa.me/919072313280?text=Hello%20Vilayil%20Gardens%2C%20I%20have%20an%20enquiry." target="_blank" rel="noreferrer" aria-label="Chat with Vilayil Gardens on WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#247b48] text-white shadow-xl transition hover:-translate-y-1"><MessageCircle size={25}/></a>
-    <footer className="bg-[#102b1e] py-10 text-white"><div className="container flex flex-col justify-between gap-6 md:flex-row md:items-center"><div><p className="serif text-2xl">Vilayil Gardens</p><p className="mt-2 text-xs text-white/55">{t.footer}</p></div><div className="text-xs text-white/55"><p>{t.rights}</p><p className="mt-2">Mynagappally, Kollam, Kerala</p></div><a href="#home" className="text-xs text-[#d7e5cb]">Back to top ↑</a></div></footer>
+    <footer className="bg-[#102b1e] py-10 text-white"><div className="container flex flex-col justify-between gap-6 md:flex-row md:items-center"><div><p className="serif text-2xl">Vilayil Gardens</p><p className="mt-2 text-xs text-white/55">{t.footer}</p></div><div className="text-xs text-white/55"><p>{t.rights}</p><p className="mt-2">Mynagappally, Kollam, Kerala</p><a className="mt-2 inline-block text-[#d7e5cb]" href="tel:+919072313280">+91 90723 13280</a></div><a href="#home" className="text-xs text-[#d7e5cb]">Back to top ↑</a></div></footer>
   </main>;
 }
