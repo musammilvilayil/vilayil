@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { ArrowUpRight, Leaf, Menu, X, Sprout, Trees, Scissors, Flower2, Sun, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Leaf, Menu, X, Sprout, Trees, Scissors, Flower2, Sun, MapPin, MessageCircle, Search, ShoppingBag, Phone, CheckCircle2 } from 'lucide-react';
 
 const photos = [
   { src:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1000&q=85', alt:'Garden lawn and stepping stone path', title:'Lawn & Pathway Design', type:'Garden setup' },
@@ -12,7 +12,7 @@ const photos = [
 
 const copy = {
   en: {
-    nav:['Home','About','Services','Gallery','Contact'], tag:'Plants & Gardening Services · Kollam',
+    nav:['Home','About','Services','Plants','Gallery','Contact'], tag:'Plants & Gardening Services · Kollam',
     hero:'Plants & gardens for the spaces you love.',
     sub:'Looking for plants or planning to set up a garden? We can help with plants, garden setup, landscaping and maintenance.',
     view:'View Services', contact:'Contact Us', intro:'A little more green makes a space feel like home.',
@@ -32,7 +32,7 @@ const copy = {
     footer:'Plants · Garden Setup · Landscaping · Maintenance', rights:'Grow Beautiful Spaces.'
   },
   ml: {
-    nav:['ഹോം','ഞങ്ങളെക്കുറിച്ച്','സേവനങ്ങൾ','ചിത്രങ്ങൾ','ബന്ധപ്പെടുക'], tag:'ചെടികളും ഗാർഡൻ സേവനങ്ങളും · കൊല്ലം',
+    nav:['ഹോം','ഞങ്ങളെക്കുറിച്ച്','സേവനങ്ങൾ','ചെടികൾ','ചിത്രങ്ങൾ','ബന്ധപ്പെടുക'], tag:'ചെടികളും ഗാർഡൻ സേവനങ്ങളും · കൊല്ലം',
     hero:'നിങ്ങളുടെ ഇടങ്ങൾക്ക് കൂടുതൽ പച്ചപ്പ്.',
     sub:'ചെടികൾ വേണോ? ഒരു ഗാർഡൻ ഒരുക്കാൻ പദ്ധതിയുണ്ടോ? ചെടികൾ, ഗാർഡൻ സെറ്റപ്പ്, ലാൻഡ്‌സ്‌കേപ്പിംഗ്, പരിപാലനം എന്നിവയ്ക്ക് ഞങ്ങളെ ബന്ധപ്പെടാം.',
     view:'സേവനങ്ങൾ കാണുക', contact:'ബന്ധപ്പെടുക', intro:'കുറച്ച് പച്ചപ്പ് നിങ്ങളുടെ ഇടത്തിന് കൂടുതൽ ഭംഗി നൽകും.',
@@ -55,17 +55,28 @@ const copy = {
 
 const serviceIcons = [Sprout, Flower2, Trees, Scissors, Sun, Leaf];
 
+const plants = [
+  { name:'Areca Palm', category:'Indoor', note:'A leafy choice for bright corners', src:'https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?auto=format&fit=crop&w=700&q=85' },
+  { name:'Snake Plant', category:'Indoor', note:'Easy to care for and compact', src:'https://images.unsplash.com/photo-1593482892290-f54927ae2b6b?auto=format&fit=crop&w=700&q=85' },
+  { name:'Monstera', category:'Indoor', note:'Large leaves for a statement corner', src:'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=700&q=85' },
+  { name:'Hibiscus', category:'Flowering', note:'A familiar flowering garden plant', src:'https://images.unsplash.com/photo-1597055181300-e3633a917c5b?auto=format&fit=crop&w=700&q=85' },
+  { name:'Bougainvillea', category:'Flowering', note:'Colourful blooms for sunny spaces', src:'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=85' },
+  { name:'Jade Plant', category:'Succulents', note:'A small succulent for pots', src:'https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=700&q=85' },
+  { name:'Aloe Vera', category:'Succulents', note:'A useful, low-care succulent', src:'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=85' },
+  { name:'Tulsi', category:'Herbal', note:'A familiar plant for home gardens', src:'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=700&q=85' },
+];
+
 export default function Home() {
   const [lang,setLang] = useState<'en'|'ml'>('en');
-  const [menuOpen,setMenuOpen] = useState(false);
+  const [menuOpen,setMenuOpen] = useState(false);\n  const [plantFilter,setPlantFilter] = useState('All');
   const [form,setForm] = useState({name:'',phone:'',service:'',location:'',message:''});
   const t = copy[lang];
   const labels = ['Plants','Garden setup','Landscaping','Maintenance','Terrace gardening','Consultation'];
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+    const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919072313280';
     const message = `Hello Vilayil Gardens, I would like to enquire.\nName: ${form.name}\nPhone: ${form.phone}\nService: ${form.service}\nLocation: ${form.location}\nDetails: ${form.message}`;
-    if (!number) { alert('WhatsApp contact number is not configured yet. Please add NEXT_PUBLIC_WHATSAPP_NUMBER to the project environment variables.'); return; }
+    
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
   }
   return <main>
@@ -75,7 +86,7 @@ export default function Home() {
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-forest text-cream"><Leaf size={22}/></span>
           <span><strong className="serif block text-[21px] leading-none text-forest">Vilayil Gardens</strong><small className="mt-1 block text-[9px] tracking-[.2em] text-leaf">GROW BEAUTIFUL SPACES</small></span>
         </a>
-        <nav className="hidden items-center gap-8 md:flex">{t.nav.map((n,i)=><a className="nav-link" key={n} href={['#home','#about','#services','#gallery','#contact'][i]}>{n}</a>)}</nav>
+        <nav className="hidden items-center gap-8 md:flex">{t.nav.map((n,i)=><a className="nav-link" key={n} href={['#home','#about','#services','#plants','#gallery','#contact'][i]}>{n}</a>)}</nav>
         <div className="flex items-center gap-3">
           <button onClick={()=>setLang(lang==='en'?'ml':'en')} className="rounded-full border border-forest/20 px-3 py-2 text-xs font-bold text-forest">{lang==='en'?'മലയാളം':'English'}</button>
           <a href="#contact" className="btn btn-dark hidden !px-5 !py-3 sm:inline-flex">{t.contact}<ArrowUpRight size={15}/></a>
@@ -101,14 +112,29 @@ export default function Home() {
 
     <section id="services" className="section bg-white"><div className="container"><div className="max-w-[620px]"><p className="eyebrow">{t.servicesLabel}</p><h2 className="serif mt-4 text-4xl leading-tight text-forest md:text-5xl">{t.servicesTitle}</h2><p className="mt-5 leading-7 text-[#66736a]">{t.servicesSub}</p></div><div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{t.services.map((s,i)=>{const Icon=serviceIcons[i];return <article key={s[0]} className="group rounded-2xl border border-[#183c2b]/10 bg-[#f8f7f1] p-7 transition hover:-translate-y-1 hover:border-leaf/40 hover:shadow-lg"><span className="flex h-12 w-12 items-center justify-center rounded-full bg-sage text-forest"><Icon size={22}/></span><h3 className="serif mt-6 text-2xl text-forest">{s[0]}</h3><p className="mt-3 min-h-[52px] text-sm leading-6 text-[#69766c]">{s[1]}</p><a href="#contact" className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-leaf">{t.contact}<ArrowUpRight size={14}/></a></article>})}</div></div></section>
 
+
+    <section id="plants" className="section bg-[#f8f7f1]"><div className="container">
+      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div><p className="eyebrow">Plant collection</p><h2 className="serif mt-4 text-4xl text-forest md:text-5xl">Find plants for your space.</h2><p className="mt-4 max-w-[540px] text-sm leading-7 text-[#69766c]">Browse a few popular choices. Plant varieties and availability can change, so message us before placing an order.</p></div>
+        <a href="https://wa.me/919072313280?text=Hello%20Vilayil%20Gardens%2C%20I%20would%20like%20to%20check%20plant%20availability." target="_blank" rel="noreferrer" className="btn btn-dark">Ask about plants <ArrowUpRight size={16}/></a>
+      </div>
+      <div className="mt-9 flex flex-wrap gap-2">{['All','Indoor','Flowering','Succulents','Herbal'].map(c=><button key={c} onClick={()=>setPlantFilter(c)} className={`rounded-full border px-5 py-2.5 text-xs font-semibold transition ${plantFilter===c?'border-forest bg-forest text-white':'border-forest/15 bg-white text-forest hover:border-leaf'}`}>{c}</button>)}</div>
+      <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{plants.filter(p=>plantFilter==='All'||p.category===plantFilter).map(p=><article key={p.name} className="overflow-hidden rounded-2xl bg-white shadow-sm">
+        <div className="relative h-[250px] overflow-hidden bg-sage"><img src={p.src} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-105"/><span className="absolute left-4 top-4 rounded-full bg-[#f5f2e8]/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-forest">{p.category}</span></div>
+        <div className="p-5"><h3 className="serif text-xl text-forest">{p.name}</h3><p className="mt-2 min-h-10 text-xs leading-5 text-[#69766c]">{p.note}</p><a className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-leaf" href={`https://wa.me/919072313280?text=${encodeURIComponent('Hello Vilayil Gardens, is '+p.name+' available?')}`} target="_blank" rel="noreferrer">Check availability <ArrowUpRight size={14}/></a></div>
+      </article>)}</div>
+      <p className="mt-6 text-[11px] leading-5 text-[#78847a]">Photos are illustrative stock images. The plant supplied may look different depending on its size, variety and season. Please confirm the actual plant and price with us.</p>
+    </div></section>
+
     <section id="gallery" className="section"><div className="container"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow">{t.galleryLabel}</p><h2 className="serif mt-4 text-4xl text-forest md:text-5xl">{t.galleryTitle}</h2></div><p className="max-w-[390px] text-sm leading-7 text-[#69766c]">{t.gallerySub}</p></div><div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{photos.map((p,i)=><article key={p.title}><div className="card-image h-[300px]"><img src={p.src} alt={p.alt}/></div><p className="mt-4 text-[10px] font-bold uppercase tracking-[.16em] text-leaf">{p.type}</p><h3 className="serif mt-1 text-xl text-forest">{p.title}</h3></article>)}</div></div></section>
 
     <section className="section bg-[#183c2b] text-white"><div className="container"><p className="eyebrow !text-[#c7d9b8]">{t.processLabel}</p><h2 className="serif mt-4 max-w-[600px] text-4xl leading-tight md:text-5xl">{t.processTitle}</h2><div className="mt-14 grid gap-10 md:grid-cols-3">{t.steps.map((s,i)=><div key={s[0]} className="border-t border-white/25 pt-6"><p className="serif text-4xl text-[#b8d1a9]">{s[0]}</p><h3 className="serif mt-5 text-2xl">{s[1]}</h3><p className="mt-3 max-w-[300px] text-sm leading-7 text-white/65">{s[2]}</p></div>)}</div></div></section>
 
     <section className="section"><div className="container grid gap-12 md:grid-cols-[.9fr_1.1fr]"><div><p className="eyebrow">{t.area}</p><h2 className="serif mt-4 text-4xl leading-tight text-forest">{t.aboutTitle}</h2><p className="mt-5 leading-8 text-[#69766c]">{t.areaText}</p><div className="mt-8 flex items-center gap-3 text-sm text-forest"><MapPin size={18}/><span>Mynagappally, Kollam, Kerala</span></div><div className="mt-8 rounded-2xl bg-sage/60 p-6"><p className="serif text-2xl text-forest">{t.cta}</p><p className="mt-2 text-sm leading-7 text-[#58675c]">{t.ctaText}</p></div></div>
-      <form id="contact" onSubmit={submit} className="rounded-3xl bg-white p-7 shadow-sm md:p-10"><p className="eyebrow">{t.contact}</p><h3 className="serif mt-3 text-3xl text-forest">{t.cta}</h3><div className="mt-7 grid gap-5 sm:grid-cols-2"><label className="text-xs font-bold text-forest">{t.formName}<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="mt-2 w-full rounded-xl border border-forest/15 bg-[#fafaf6] px-4 py-3 text-sm font-normal outline-none focus:border-leaf"/></label><label className="text-xs font-bold text-forest">{t.formPhone}<input required type="tel" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} className="mt-2 w-full rounded-xl border border-forest/15 bg-[#fafaf6] px-4 py-3 text-sm font-normal outline-none focus:border-leaf"/></label><label className="text-xs font-bold text-forest">{t.formService}<select required value={form.service} onChange={e=>setForm({...form,service:e.target.value})} className="mt-2 w-full rounded-xl border border-forest/15 bg-[#fafaf6] px-4 py-3 text-sm font-normal outline-none focus:border-leaf"><option value="">Select</option>{labels.map(x=><option key={x}>{x}</option>)}</select></label><label className="text-xs font-bold text-forest">{t.formLocation}<input value={form.location} onChange={e=>setForm({...form,location:e.target.value})} className="mt-2 w-full rounded-xl border border-forest/15 bg-[#fafaf6] px-4 py-3 text-sm font-normal outline-none focus:border-leaf"/></label></div><label className="mt-5 block text-xs font-bold text-forest">{t.formMessage}<textarea rows={4} value={form.message} onChange={e=>setForm({...form,message:e.target.value})} className="mt-2 w-full resize-y rounded-xl border border-forest/15 bg-[#fafaf6] px-4 py-3 text-sm font-normal outline-none focus:border-leaf"/></label><button type="submit" className="btn btn-dark mt-6 w-full sm:w-auto">{t.send}<MessageCircle size={16}/></button><p className="mt-3 text-[11px] leading-5 text-[#78847a]">Your enquiry will be prepared for WhatsApp. The business WhatsApp number must be added in the project settings before this form can send.</p></form>
+      <form id="contact" onSubmit={submit} className="rounded-3xl bg-white p-7 shadow-sm md:p-10"><p className="eyebrow">{t.contact}</p><h3 className="serif mt-3 text-3xl text-forest">{t.cta}</h3><div className="mt-7 grid gap-5 sm:grid-cols-2"><label className="text-xs font-bold text-forest">{t.formName}<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="mt-2 w-full rounded-xl border border-forest/15 bg-[#fafaf6] px-4 py-3 text-sm font-normal outline-none focus:border-leaf"/></label><label className="text-xs font-bold text-forest">{t.formPhone}<input required type="tel" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} className="mt-2 w-full rounded-xl border border-forest/15 bg-[#fafaf6] px-4 py-3 text-sm font-normal outline-none focus:border-leaf"/></label><label className="text-xs font-bold text-forest">{t.formService}<select required value={form.service} onChange={e=>setForm({...form,service:e.target.value})} className="mt-2 w-full rounded-xl border border-forest/15 bg-[#fafaf6] px-4 py-3 text-sm font-normal outline-none focus:border-leaf"><option value="">Select</option>{labels.map(x=><option key={x}>{x}</option>)}</select></label><label className="text-xs font-bold text-forest">{t.formLocation}<input value={form.location} onChange={e=>setForm({...form,location:e.target.value})} className="mt-2 w-full rounded-xl border border-forest/15 bg-[#fafaf6] px-4 py-3 text-sm font-normal outline-none focus:border-leaf"/></label></div><label className="mt-5 block text-xs font-bold text-forest">{t.formMessage}<textarea rows={4} value={form.message} onChange={e=>setForm({...form,message:e.target.value})} className="mt-2 w-full resize-y rounded-xl border border-forest/15 bg-[#fafaf6] px-4 py-3 text-sm font-normal outline-none focus:border-leaf"/></label><button type="submit" className="btn btn-dark mt-6 w-full sm:w-auto">{t.send}<MessageCircle size={16}/></button><p className="mt-3 text-[11px] leading-5 text-[#78847a]">Your details will open in WhatsApp so you can review and send the enquiry.</p></form>
     </div></section>
 
+    <a href="https://wa.me/919072313280?text=Hello%20Vilayil%20Gardens%2C%20I%20have%20an%20enquiry." target="_blank" rel="noreferrer" aria-label="Chat with Vilayil Gardens on WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#247b48] text-white shadow-xl transition hover:-translate-y-1"><MessageCircle size={25}/></a>
     <footer className="bg-[#102b1e] py-10 text-white"><div className="container flex flex-col justify-between gap-6 md:flex-row md:items-center"><div><p className="serif text-2xl">Vilayil Gardens</p><p className="mt-2 text-xs text-white/55">{t.footer}</p></div><div className="text-xs text-white/55"><p>{t.rights}</p><p className="mt-2">Mynagappally, Kollam, Kerala</p></div><a href="#home" className="text-xs text-[#d7e5cb]">Back to top ↑</a></div></footer>
   </main>;
 }
