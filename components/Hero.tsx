@@ -5,7 +5,6 @@ import { BackgroundVideo } from './BackgroundVideo';
 import { useLanguage } from './LanguageProvider';
 import { WhatsAppIcon } from './icons';
 import { waLink } from '@/lib/site';
-import { videos } from '@/lib/videos';
 
 export function Hero() {
   const { t } = useLanguage();
@@ -14,14 +13,12 @@ export function Hero() {
   return (
     <section id="home" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-forest-deep text-white">
       <BackgroundVideo
-        sources={videos.hero.sources}
-        mobileSources={videos.hero.mobileSources}
-        poster={videos.hero.poster}
+        src="/videos/tropical-palm-garden.mp4"
+        mobileSrc="/videos/tropical-palm-garden-mobile.mp4"
+        poster="/videos/tropical-palm-garden-poster.jpg"
         label={h.videoLabel}
         priority
-        posterQuality={85}
         className="-z-10"
-        posterClassName="object-[30%_50%] md:object-center"
       />
       <div className="hero-shade absolute inset-0 -z-10" aria-hidden="true" />
 

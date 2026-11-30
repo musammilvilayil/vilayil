@@ -79,14 +79,7 @@ nursery stock or completed projects, and the site labels them that way (plant no
 Replace them with the nursery's own photos as they become available, and keep stock images clearly separate from real work.
 
 Images were resized and compressed before being added (plants 800×1000, services 1000×1250, garden photos max 1600px);
-`next/image` serves responsive WebP versions.
-
-Videos are seamless 10-second loops without audio, encoded from 1080p/4K sources. Each has an AV1 file
-(`*.av1.mp4`, used by browsers that support it) and an H.264 fallback (`*.mp4`); the hero and monsoon clips also
-have portrait versions for phones (`*-mobile*`). File paths are set in `lib/videos.ts`.
-
-Note on Mixkit: many Mixkit clips are now under the *Mixkit Restricted License* (720p, personal use only). Check
-that a clip is marked "Mixkit Stock Video Free License" before using it on this site.
+`next/image` serves responsive WebP versions. Videos are 720p H.264 loops without audio (about 1–2.4 MB each), with a lighter portrait version of the hero clip for phones.
 
 Licences: [Unsplash License](https://unsplash.com/license), [Pexels License](https://www.pexels.com/license/) and the
 [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree) — all allow free commercial use without attribution.
@@ -148,10 +141,10 @@ Sources are listed below for reference. Before relying on any image, check it fo
 | `public/images/garden/hands-peace-lily.jpg` | Pexels | https://www.pexels.com/photo/4751967/ |
 | `public/images/garden/heliconia-hanging.jpg` | Pexels | https://www.pexels.com/photo/12661719/ |
 | `public/images/garden/lush-jungle.jpg` | Unsplash | https://images.unsplash.com/photo-1470058869958-2a77ade41c02 |
-| `public/videos/garden-path-hero*.mp4` (+ poster) | Pexels | https://www.pexels.com/video/17367728/ |
-| `public/videos/kerala-monsoon-rain*.mp4` (+ poster) | Pexels | https://www.pexels.com/video/17434980/ |
-| `public/videos/gardener-potting-plants*.mp4` (+ poster) | Mixkit (Free License) | https://mixkit.co/free-stock-video/gardener-taking-care-of-a-plant-in-a-pot-43702/ |
-| `public/images/og-image.jpg` | Pexels | Made from `kerala-home-garden-path.jpg` with the site name added |
+| `public/videos/tropical-palm-garden.mp4` (+ poster) | Mixkit | https://mixkit.co/free-stock-video/exploring-the-jungle-among-plants-and-palm-trees-32977/ |
+| `public/videos/monsoon-rain-garden.mp4` (+ poster) | Mixkit | https://mixkit.co/free-stock-video/heavy-rain-in-slow-motion-on-the-tropical-forest-6806/ |
+| `public/videos/gardener-potting-plants.mp4` (+ poster) | Mixkit | https://mixkit.co/free-stock-video/gardener-taking-care-of-a-plant-in-a-pot-43702/ |
+| `public/videos/tropical-palm-garden-mobile.mp4` | Mixkit | Portrait crop of the hero clip above || `public/images/og-image.jpg` | Pexels | Made from `kerala-home-garden-path.jpg` with the site name added |
 
 ## Before launch / ongoing updates
 

@@ -6,7 +6,6 @@ import { useLanguage } from './LanguageProvider';
 import { Reveal } from './motion';
 import { WhatsAppIcon } from './icons';
 import { waLink } from '@/lib/site';
-import { videos } from '@/lib/videos';
 
 export function Process() {
   const { t } = useLanguage();
@@ -17,8 +16,8 @@ export function Process() {
       <div className="site-container grid items-center gap-12 lg:grid-cols-[.95fr_1.05fr] lg:gap-20">
         <Reveal variant="image" className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-sage lg:aspect-[4/5]">
           <BackgroundVideo
-            sources={videos.gardener.sources}
-            poster={videos.gardener.poster}
+            src="/videos/gardener-potting-plants.mp4"
+            poster="/videos/gardener-potting-plants-poster.jpg"
             label={p.videoLabel}
             sizes="(min-width: 1024px) 44vw, 100vw"
           />

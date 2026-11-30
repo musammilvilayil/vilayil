@@ -4,32 +4,18 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from './motion';
 
-export type VideoSource = { src: string; type: string };
-
 type Props = {
-  /** Sources in order of preference, e.g. WebM (VP9) first, MP4 (H.264) as the fallback. */
-  sources: VideoSource[];
-  /** Optional portrait / lighter sources for small screens. */
-  mobileSources?: VideoSource[];
+  src: string;
+  /** Lighter, portrait-friendly file for small screens. */
+  mobileSrc?: string;
   poster: string;
   label: string;
   /** Load immediately (hero). Otherwise the video loads when it nears the viewport. */
   priority?: boolean;
   className?: string;
   imageClassName?: string;
-  /** Extra classes for the poster only, e.g. an object-position that matches a cropped mobile video. */
-  posterClassName?: string;
   sizes?: string;
-  posterQuality?: number;
 };
-
-/** First source this browser says it can definitely play; MP4 is the safe fallback. */
-function pickPlayable(list: VideoSource[]) {
-  const probe = document.createElement('video');
-  const sure = list.find((s) => probe.canPlayType(s.type) === 'probably');
-  const maybe = list.find((s) => s.type.startsWith('video/mp4') && probe.canPlayType(s.type) !== '');
-  return (sure ?? maybe ?? list[list.length - 1]).src;
-}
 
 /**
  * Decorative, muted, looping background video with a poster image fallback.
@@ -37,18 +23,7 @@ function pickPlayable(list: VideoSource[]) {
  * - The video only loads/plays when visible, and never autoplays for users who
  *   prefer reduced motion or have data-saver turned on.
  */
-export function BackgroundVideo({
-  sources,
-  mobileSources,
-  poster,
-  label,
-  priority = false,
-  className = '',
-  imageClassName = '',
-  posterClassName = '',
-  sizes = '100vw',
-  posterQuality = 80,
-}: Props) {
+export function BackgroundVideo({ src, mobileSrc, poster, label, priority = false, className = '', imageClassName = '', sizes = '100vw' }: Props) {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [source, setSource] = useState<string | null>(null);
@@ -58,14 +33,13 @@ export function BackgroundVideo({
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (prefersReducedMotion() || connection?.saveData) return;
 
-    const pick = () => {
-      const useMobile = mobileSources?.length && window.matchMedia('(max-width: 767px)').matches;
-      return pickPlayable(useMobile ? mobileSources : sources);
-    };
+    const pick = () => (mobileSrc && window.matchMedia('(max-width: 767px)').matches ? mobileSrc : src);
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
 
-    if (priority) setSource(pick());
+    if (priority) {
+      setSource(pick());
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -81,7 +55,7 @@ export function BackgroundVideo({
     );
     observer.observe(wrapper);
     return () => observer.disconnect();
-  }, [sources, mobileSources, priority]);
+  }, [src, mobileSrc, priority]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -92,7 +66,7 @@ export function BackgroundVideo({
 
   return (
     <div ref={wrapperRef} className={`absolute inset-0 overflow-hidden ${className}`}>
-      <Image src={poster} alt="" fill priority={priority} quality={posterQuality} sizes={sizes} className={`object-cover ${imageClassName} ${posterClassName}`} />
+      <Image src={poster} alt="" fill priority={priority} sizes={sizes} className={`object-cover ${imageClassName}`} />
       <video
         ref={videoRef}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${playing ? 'opacity-100' : 'opacity-0'} ${imageClassName}`}
