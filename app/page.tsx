@@ -68,7 +68,8 @@ const plants = [
 
 export default function Home() {
   const [lang,setLang] = useState<'en'|'ml'>('en');
-  const [menuOpen,setMenuOpen] = useState(false);\n  const [plantFilter,setPlantFilter] = useState('All');
+  const [menuOpen,setMenuOpen] = useState(false);
+  const [plantFilter,setPlantFilter] = useState('All');
   const [form,setForm] = useState({name:'',phone:'',service:'',location:'',message:''});
   const t = copy[lang];
   const labels = ['Plants','Garden setup','Landscaping','Maintenance','Terrace gardening','Consultation'];
@@ -126,7 +127,7 @@ export default function Home() {
       <p className="mt-6 text-[11px] leading-5 text-[#78847a]">Photos are illustrative stock images. The plant supplied may look different depending on its size, variety and season. Please confirm the actual plant and price with us.</p>
     </div></section>
 
-    <section id="gallery" className="section"><div className="container"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow">{t.galleryLabel}</p><h2 className="serif mt-4 text-4xl text-forest md:text-5xl">{t.galleryTitle}</h2></div><p className="max-w-[390px] text-sm leading-7 text-[#69766c]">{t.gallerySub}</p></div><div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{photos.map((p,i)=><article key={p.title}><div className="card-image h-[300px]"><img src={p.src} alt={p.alt}/></div><p className="mt-4 text-[10px] font-bold uppercase tracking-[.16em] text-leaf">{p.type}</p><h3 className="serif mt-1 text-xl text-forest">{p.title}</h3></article>)}</div></div></section>
+    <section id="gallery" className="section"><div className="container"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow">{t.galleryLabel}</p><h2 className="serif mt-4 text-4xl text-forest md:text-5xl">{t.galleryTitle}</h2></div><p className="max-w-[390px] text-sm leading-7 text-[#69766c]">{t.gallerySub}</p></div><div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{photos.map((p,i)=><article key={p.title}><div className="card-image h-[300px]"><img src={p.src} alt={p.alt}/></div><p className="mt-4 text-[10px] font-bold uppercase tracking-[.16em] text-leaf">{p.type}</p><h3 className="serif mt-1 text-xl text-forest">{p.title}</h3></article>)}</div><p className="mt-5 text-[11px] text-[#78847a]">Illustrative stock photos, not a record of completed Vilayil Gardens projects.</p></div></section>
 
     <section className="section bg-[#183c2b] text-white"><div className="container"><p className="eyebrow !text-[#c7d9b8]">{t.processLabel}</p><h2 className="serif mt-4 max-w-[600px] text-4xl leading-tight md:text-5xl">{t.processTitle}</h2><div className="mt-14 grid gap-10 md:grid-cols-3">{t.steps.map((s,i)=><div key={s[0]} className="border-t border-white/25 pt-6"><p className="serif text-4xl text-[#b8d1a9]">{s[0]}</p><h3 className="serif mt-5 text-2xl">{s[1]}</h3><p className="mt-3 max-w-[300px] text-sm leading-7 text-white/65">{s[2]}</p></div>)}</div></div></section>
 
